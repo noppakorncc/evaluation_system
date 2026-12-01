@@ -1,6 +1,6 @@
 # ระบบประเมินบุคลากร (Personnel Evaluation System)
 
-Backend ด้วย Node.js + Express + MySQL (โครงสร้างเรียบง่าย ตาม Base Source Code)
+ระบบประเมินบุคลากรแบบครบวงจร ประกอบด้วย Backend (Node.js + Express + MySQL) และ Frontend (Vue 3 + Vite + Tailwind CSS)
 
 ## โครงสร้างโปรเจกต์
 
@@ -41,6 +41,15 @@ evaluation_system/
 │   ├── API.md             ← เอกสาร API ครบทุก endpoint
 │   ├── CHEATSHEET.md      ← สรุปสั้นสำหรับท่อง
 │   └── Thunder-Collection.json
+├── frontend/
+│   ├── src/
+│   │   ├── api.js             ← Axios + JWT
+│   │   ├── components/
+│   │   ├── router/
+│   │   └── views/             ← หน้าแยกตาม role
+│   ├── .env.example
+│   ├── package.json
+│   └── README.md              ← คู่มือ frontend ฉบับเต็ม
 └── docker-compose.yml
 ```
 
@@ -72,6 +81,21 @@ npm install
 copy .env.example .env
 npm start
 ```
+
+## Frontend (Vue 3 + Vite)
+
+ต้องเปิด Backend ให้พร้อมใช้งานก่อน (ค่าเริ่มต้น `http://localhost:3000/api`)
+
+```bash
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+เปิด `http://localhost:5173`
+
+รายละเอียดโครงสร้างหน้า, API ที่ใช้งาน, แนวทางทดสอบตาม role และข้อจำกัด ดูที่ [`frontend/README.md`](frontend/README.md)
 
 ## บัญชีทดสอบ (รหัสผ่านทุกบัญชี: 123456)
 
