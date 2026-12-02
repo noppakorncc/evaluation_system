@@ -130,7 +130,7 @@ final    = AVG(total)            // เฉพาะ evaluator + approved
 
 - weight รวมทั้งรอบ = 100
 - self assessment ไม่คิดใน final
-- รูปแบบประเมิน 3 แบบ ใช้สูตรเดียวกันหมด: `score` (อิสระ), `scale4` (max=4), `yes_no` (max=1, score 0/1)
+- รูปแบบประเมิน 2 แบบ ใช้สูตรเดียวกันหมด: `scale4` (max=4), `yes_no` (max=1, score 0/1)
 
 ## 8. Status Flow
 
@@ -227,6 +227,6 @@ import uploadRoutes from './routes/uploadRoutes.js';
 6. คะแนนต้องไม่เกิน `max_score`
 7. เปิดรอบต้องมี indicator และ weight รวม = 100
 8. ไฟล์รับเฉพาะ pdf/jpg/jpeg/png ไม่เกิน 5MB
-9. `scale4` → `max_score = 4`, `yes_no` → `max_score = 1`
+9. `scale4` → `max_score = 4`, `yes_no` → `max_score = 1` (เซิร์ฟเวอร์กำหนดเอง ไม่รับจาก client)
 10. `evidence_files.purpose` = `evidence` หรือ `signature` (แนบไฟล์หรือ `evidence_url` อย่างใดอย่างหนึ่ง)
 11. `evaluator_assignments.committee_role` = `chair` หรือ `member`

@@ -94,24 +94,26 @@ WHERE t.round_id = ?
 | Method | Path | สิทธิ์ | กฎ |
 |---|---|---|---|
 | GET | `/api/indicators?topic_id=` | login | |
-| POST | `/api/indicators` | hr, admin | weight 0–100, max_score > 0 |
+| POST | `/api/indicators` | hr, admin | weight 0–100, scale_type = scale4 / yes_no (max_score เซิร์ฟเวอร์กำหนด) |
 | PUT | `/api/indicators/:id` | hr, admin | |
 | DELETE | `/api/indicators/:id` | hr, admin | scores ถูกลบตาม |
 
-**3 รูปแบบการประเมิน (สำคัญ):**
+**2 รูปแบบการประเมิน (สำคัญ):**
 
-| scale_type | max_score | ความหมาย |
+| scale_type | max_score (เซิร์ฟเวอร์กำหนด) | ความหมาย |
 |---|---|---|
-| `score` (default) | อะไรก็ได้ (>0) | ให้คะแนนอิสระ |
-| `scale4` | **ต้อง 4** | สเกล 1–4 + level1_desc…level4_desc |
-| `yes_no` | **ต้อง 1** | มี/ไม่มี (ให้ 0 หรือ 1) |
+| `scale4` (default) | **4** | สเกล 1–4 + level1_desc…level4_desc |
+| `yes_no` | **1** | มี/ไม่มี (ให้ 0 หรือ 1) |
 
 ```javascript
-const needMax = { score: null, scale4: 4, yes_no: 1 };
+const type = scale_type || 'scale4';
+const SCALE = { scale4: 4, yes_no: 1 };
 
-if (!(type in needMax) || (needMax[type] && Number(max_score) !== needMax[type])) {
+if (!(type in SCALE)) {
     return res.status(400).json({ ... });
 }
+
+const max_score = SCALE[type];   // ไม่รับจาก body
 ```
 
 ---

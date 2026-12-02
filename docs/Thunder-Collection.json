@@ -50,7 +50,7 @@
           { "key": "Content-Type", "value": "application/json" },
           { "key": "Authorization", "value": "Bearer {{token}}" }
         ],
-        "body": { "mode": "raw", "raw": "{\n  \"topic_id\": 1,\n  \"title\": \"ความรู้ในงาน\",\n  \"max_score\": 4,\n  \"weight\": 60,\n  \"scale_type\": \"scale4\",\n  \"level1_desc\": \"น้อย\",\n  \"level2_desc\": \"พอใช้\",\n  \"level3_desc\": \"ดี\",\n  \"level4_desc\": \"ดีมาก\",\n  \"required_evidence\": \"สำเนาวุฒิบัตร\"\n}" },
+        "body": { "mode": "raw", "raw": "{\n  \"topic_id\": 1,\n  \"title\": \"ความรู้ในงาน\",\n  \"weight\": 60,\n  \"scale_type\": \"scale4\",\n  \"level1_desc\": \"น้อย\",\n  \"level2_desc\": \"พอใช้\",\n  \"level3_desc\": \"ดี\",\n  \"level4_desc\": \"ดีมาก\",\n  \"required_evidence\": \"สำเนาวุฒิบัตร\"\n}" },
         "url": { "raw": "{{baseUrl}}/api/indicators", "host": ["{{baseUrl}}"], "path": ["api", "indicators"] }
       }
     },
@@ -62,7 +62,7 @@
           { "key": "Content-Type", "value": "application/json" },
           { "key": "Authorization", "value": "Bearer {{token}}" }
         ],
-        "body": { "mode": "raw", "raw": "{\n  \"topic_id\": 1,\n  \"title\": \"ทักษะการทำงาน\",\n  \"max_score\": 1,\n  \"weight\": 40,\n  \"scale_type\": \"yes_no\",\n  \"required_evidence\": \"รายงานผลการปฏิบัติงาน\"\n}" },
+        "body": { "mode": "raw", "raw": "{\n  \"topic_id\": 1,\n  \"title\": \"ทักษะการทำงาน\",\n  \"weight\": 40,\n  \"scale_type\": \"yes_no\",\n  \"required_evidence\": \"รายงานผลการปฏิบัติงาน\"\n}" },
         "url": { "raw": "{{baseUrl}}/api/indicators", "host": ["{{baseUrl}}"], "path": ["api", "indicators"] }
       }
     },

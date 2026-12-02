@@ -29,8 +29,7 @@ const emptyForm = () => ({
     topic_id: '',
     title: '',
     description: '',
-    scale_type: 'score',
-    max_score: 5,
+    scale_type: 'scale4',
     weight: 0,
     level1_desc: '',
     level2_desc: '',
@@ -42,7 +41,6 @@ const emptyForm = () => ({
 const form = ref(emptyForm());
 
 const scaleColors = {
-    score: 'bg-blue-50 text-blue-700',
     scale4: 'bg-indigo-50 text-indigo-700',
     yes_no: 'bg-emerald-50 text-emerald-700'
 };
@@ -184,7 +182,6 @@ const openEdit = (indicator) => {
         title: indicator.title,
         description: indicator.description || '',
         scale_type: indicator.scale_type,
-        max_score: Number(indicator.max_score),
         weight: Number(indicator.weight),
         level1_desc: indicator.level1_desc || '',
         level2_desc: indicator.level2_desc || '',
@@ -203,18 +200,6 @@ const changeFormRound = () => {
     form.value.topic_id = firstTopic ? firstTopic.id : '';
 };
 
-const changeScaleType = () => {
-    if (form.value.scale_type === 'scale4') {
-        form.value.max_score = 4;
-    }
-    else if (form.value.scale_type === 'yes_no') {
-        form.value.max_score = 1;
-    }
-    else {
-        form.value.max_score = 5;
-    }
-};
-
 const saveIndicator = async () => {
     if (!form.value.topic_id || !form.value.title) {
         error.value = true;
@@ -222,27 +207,9 @@ const saveIndicator = async () => {
         return;
     }
 
-    if (Number(form.value.max_score) <= 0) {
-        error.value = true;
-        message.value = 'คะแนนเต็มต้องมากกว่า 0';
-        return;
-    }
-
     if (Number(form.value.weight) < 0 || Number(form.value.weight) > 100) {
         error.value = true;
         message.value = 'น้ำหนักต้องอยู่ระหว่าง 0 ถึง 100';
-        return;
-    }
-
-    if (form.value.scale_type === 'scale4' && Number(form.value.max_score) !== 4) {
-        error.value = true;
-        message.value = 'ตัวชี้วัดแบบสเกล 1–4 ต้องมีคะแนนเต็ม 4';
-        return;
-    }
-
-    if (form.value.scale_type === 'yes_no' && Number(form.value.max_score) !== 1) {
-        error.value = true;
-        message.value = 'ตัวชี้วัดแบบมี/ไม่มี ต้องมีคะแนนเต็ม 1';
         return;
     }
 
@@ -263,7 +230,6 @@ const saveIndicator = async () => {
     const body = {
         title: form.value.title,
         description: form.value.description,
-        max_score: Number(form.value.max_score),
         weight: Number(form.value.weight),
         scale_type: form.value.scale_type,
         required_evidence: form.value.required_evidence,
@@ -549,28 +515,13 @@ onMounted(loadData);
                     ></textarea>
                 </div>
 
-                <div class="grid gap-4 sm:grid-cols-3">
+                <div class="grid gap-4 sm:grid-cols-2">
                     <div>
                         <label class="label" for="scale_type">ประเภทการให้คะแนน</label>
-                        <select id="scale_type" v-model="form.scale_type" class="input" @change="changeScaleType">
-                            <option value="score">ให้คะแนนอิสระ</option>
+                        <select id="scale_type" v-model="form.scale_type" class="input">
                             <option value="scale4">สเกล 1–4</option>
                             <option value="yes_no">มี / ไม่มี</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label class="label" for="max_score">คะแนนเต็ม</label>
-                        <input
-                            id="max_score"
-                            v-model.number="form.max_score"
-                            type="number"
-                            class="input"
-                            min="0.01"
-                            step="0.01"
-                            :disabled="form.scale_type !== 'score'"
-                            required
-                        />
                     </div>
 
                     <div>

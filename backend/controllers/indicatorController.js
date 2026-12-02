@@ -40,22 +40,14 @@ export async function getIndicators(req, res) {
 // [POST /api/indicators] สร้างตัวชี้วัด — weight รวมทั้งรอบต้องเท่ากับ 100 ก่อนเปิดรอบ
 export async function createIndicator(req, res) {
     const {
-        topic_id, title, description, max_score, weight,
+        topic_id, title, description, weight,
         scale_type, level1_desc, level2_desc, level3_desc, level4_desc, required_evidence
     } = req.body;
 
-    if (!topic_id || !title || max_score === undefined || weight === undefined) {
+    if (!topic_id || !title || weight === undefined) {
         return res.status(400).json({
             status: 'error',
-            message: 'กรุณาป้อน topic_id, title, max_score และ weight',
-            data: null
-        });
-    }
-
-    if (Number(max_score) <= 0) {
-        return res.status(400).json({
-            status: 'error',
-            message: 'max_score ต้องมากกว่า 0',
+            message: 'กรุณาป้อน topic_id, title และ weight',
             data: null
         });
     }
@@ -68,17 +60,19 @@ export async function createIndicator(req, res) {
         });
     }
 
-    // scale_type: score = คะแนนอิสระ, scale4 = สเกล 1-4, yes_no = มี/ไม่มี
-    const type = scale_type || 'score';
-    const needMax = { score: null, scale4: 4, yes_no: 1 };
+    // max_score กำหนดตายตัวจาก scale_type: scale4 = 4, yes_no = 1
+    const type = scale_type || 'scale4';
+    const SCALE = { scale4: 4, yes_no: 1 };
 
-    if (!(type in needMax) || (needMax[type] && Number(max_score) !== needMax[type])) {
+    if (!(type in SCALE)) {
         return res.status(400).json({
             status: 'error',
-            message: 'scale_type ไม่ถูกต้อง (score | scale4 ต้อง max_score=4 | yes_no ต้อง max_score=1)',
+            message: 'scale_type ต้องเป็น scale4 หรือ yes_no',
             data: null
         });
     }
+
+    const max_score = SCALE[type];
 
     try {
         const [topics] = await db.execute(
@@ -139,22 +133,14 @@ export async function createIndicator(req, res) {
 export async function updateIndicator(req, res) {
     const { id } = req.params;
     const {
-        title, description, max_score, weight,
+        title, description, weight,
         scale_type, level1_desc, level2_desc, level3_desc, level4_desc, required_evidence
     } = req.body;
 
-    if (!title || max_score === undefined || weight === undefined) {
+    if (!title || weight === undefined) {
         return res.status(400).json({
             status: 'error',
-            message: 'กรุณาป้อน title, max_score และ weight',
-            data: null
-        });
-    }
-
-    if (Number(max_score) <= 0) {
-        return res.status(400).json({
-            status: 'error',
-            message: 'max_score ต้องมากกว่า 0',
+            message: 'กรุณาป้อน title และ weight',
             data: null
         });
     }
@@ -167,16 +153,18 @@ export async function updateIndicator(req, res) {
         });
     }
 
-    const type = scale_type || 'score';
-    const needMax = { score: null, scale4: 4, yes_no: 1 };
+    const type = scale_type || 'scale4';
+    const SCALE = { scale4: 4, yes_no: 1 };
 
-    if (!(type in needMax) || (needMax[type] && Number(max_score) !== needMax[type])) {
+    if (!(type in SCALE)) {
         return res.status(400).json({
             status: 'error',
-            message: 'scale_type ไม่ถูกต้อง (score | scale4 ต้อง max_score=4 | yes_no ต้อง max_score=1)',
+            message: 'scale_type ต้องเป็น scale4 หรือ yes_no',
             data: null
         });
     }
+
+    const max_score = SCALE[type];
 
     try {
         const [result] = await db.execute(

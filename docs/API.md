@@ -97,19 +97,19 @@ Response มาตรฐาน:
 | Method | Endpoint | สิทธิ์ | Body |
 |---|---|---|---|
 | GET | `/api/indicators?topic_id=1` | login | - |
-| POST | `/api/indicators` | hr, admin | `topic_id, title, description, max_score, weight, scale_type, level1_desc, level2_desc, level3_desc, level4_desc, required_evidence` |
+| POST | `/api/indicators` | hr, admin | `topic_id, title, description, weight, scale_type, level1_desc, level2_desc, level3_desc, level4_desc, required_evidence` |
 | PUT | `/api/indicators/:id` | hr, admin | เหมือน POST (ไม่ต้องส่ง topic_id) |
 | DELETE | `/api/indicators/:id` | hr, admin | - |
 
 `scale_type` กำหนดรูปแบบการประเมิน (ไม่ต้องแก้สูตรคะแนน):
 
-| ค่า | ความหมาย | max_score ที่ต้องใช้ |
+| ค่า | ความหมาย | max_score ที่เซิร์ฟเวอร์กำหนด |
 |---|---|---|
-| `score` (ค่าเริ่มต้น) | ให้คะแนนอิสระ | มากกว่า 0 (เช่น 5) |
-| `scale4` | สเกล 1–4 พร้อมคำอธิบาย `level1_desc` … `level4_desc` | ต้องเป็น **4** |
-| `yes_no` | แบบมี / ไม่มี | ต้องเป็น **1** (ให้ score 0 หรือ 1) |
+| `scale4` (ค่าเริ่มต้น) | สเกล 1–4 พร้อมคำอธิบาย `level1_desc` … `level4_desc` | **4** |
+| `yes_no` | แบบมี / ไม่มี | **1** (ให้ score 0 หรือ 1) |
 
-เพราะสูตรเป็น `(score / max_score) * weight` จึงรองรับทั้ง 3 แบบโดยไม่ต้องเขียนโค้ดเพิ่ม
+ไม่ต้องส่ง `max_score` มาใน body — เซิร์ฟเวอร์เติมจาก `scale_type` ให้เอง
+เพราะสูตรเป็น `(score / max_score) * weight` จึงรองรับทั้ง 2 แบบโดยไม่ต้องเขียนโค้ดเพิ่ม
 
 ---
 
@@ -144,7 +144,8 @@ Response มาตรฐาน:
   "comment": "ประเมินตนเอง",
   "scores": [
     { "indicator_id": 1, "score": 4, "comment": "ดี" },
-    { "indicator_id": 2, "score": 5, "comment": "ดีมาก" }
+    { "indicator_id": 2, "score": 3, "comment": "พอใช้" },
+    { "indicator_id": 3, "score": 1, "comment": "มีหลักฐานครบ" }
   ]
 }
 ```

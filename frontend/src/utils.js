@@ -12,7 +12,6 @@ export const committeeLabels = {
 };
 
 export const scaleLabels = {
-    score: 'ให้คะแนนอิสระ',
     scale4: 'สเกล 1–4',
     yes_no: 'มี / ไม่มี'
 };

@@ -56,7 +56,7 @@ CREATE TABLE evaluation_indicators (
     description TEXT,
     max_score DECIMAL(5,2) NOT NULL DEFAULT 5.00,
     weight DECIMAL(5,2) NOT NULL DEFAULT 0.00,
-    scale_type VARCHAR(20) NOT NULL DEFAULT 'score',   -- score | scale4 | yes_no
+    scale_type VARCHAR(20) NOT NULL DEFAULT 'scale4',  -- scale4 | yes_no
     level1_desc VARCHAR(255),                          -- คำอธิบายระดับ 1
     level2_desc VARCHAR(255),                          -- คำอธิบายระดับ 2
     level3_desc VARCHAR(255),                          -- คำอธิบายระดับ 3
